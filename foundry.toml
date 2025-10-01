@@ -19,4 +19,4 @@ optimizer = false
 
 [rpc_endpoints]
 mainnet = "${MAINNET_RPC}"
-arbitrum = "${ARBITRUM_RPC}"
+celo = "${CELO_RPC}"
