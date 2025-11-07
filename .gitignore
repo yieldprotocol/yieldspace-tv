@@ -4,3 +4,9 @@ out/
 .idea/
 .env
 .DS_Store
+broadcast/
+node_modules/
+dist/
+types/contracts/
+*.log
+.npm

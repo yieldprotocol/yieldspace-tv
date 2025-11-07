@@ -1,0 +1,20 @@
+# Source files not needed in published package
+src/test/
+lib/
+script/
+broadcast/
+cache/
+out/
+foundry.toml
+remappings.txt
+.env*
+.vscode/
+.idea/
+*.log
+
+# Git
+.git/
+.gitignore
+.gitmodules
+
+# Build artifacts we want to keep are listed in package.json "files"
