@@ -2,6 +2,7 @@
 pragma solidity >=0.8.15;
 
 import "../Math64x64.sol";
+import "../YieldMath.sol";
 
 /// @dev Library wrapper contract to allow for try/catch logic within tests
 contract ForTesting {
@@ -14,6 +15,80 @@ contract ForTesting {
 
     function pow(int128 x, uint256 y) public pure returns (int128) {
         return Math64x64.pow(x, y);
+    }
+
+    // Math64x64 wrapper functions
+    function fromInt(int256 x) public pure returns (int128) {
+        return Math64x64.fromInt(x);
+    }
+
+    function fromUInt(uint256 x) public pure returns (int128) {
+        return Math64x64.fromUInt(x);
+    }
+
+    function toUInt(int128 x) public pure returns (uint64) {
+        return Math64x64.toUInt(x);
+    }
+
+    function add(int128 x, int128 y) public pure returns (int128) {
+        return Math64x64.add(x, y);
+    }
+
+    function sub(int128 x, int128 y) public pure returns (int128) {
+        return Math64x64.sub(x, y);
+    }
+
+    function mul(int128 x, int128 y) public pure returns (int128) {
+        return Math64x64.mul(x, y);
+    }
+
+    function muli(int128 x, int256 y) public pure returns (int256) {
+        return Math64x64.muli(x, y);
+    }
+
+    function div(int128 x, int128 y) public pure returns (int128) {
+        return Math64x64.div(x, y);
+    }
+
+    function divi(int256 x, int256 y) public pure returns (int128) {
+        return Math64x64.divi(x, y);
+    }
+
+    function neg(int128 x) public pure returns (int128) {
+        return Math64x64.neg(x);
+    }
+
+    function abs(int128 x) public pure returns (int128) {
+        return Math64x64.abs(x);
+    }
+
+    function inv(int128 x) public pure returns (int128) {
+        return Math64x64.inv(x);
+    }
+
+    function gavg(int128 x, int128 y) public pure returns (int128) {
+        return Math64x64.gavg(x, y);
+    }
+
+    function sqrt(int128 x) public pure returns (int128) {
+        return Math64x64.sqrt(x);
+    }
+
+    function log_2(int128 x) public pure returns (int128) {
+        return Math64x64.log_2(x);
+    }
+
+    function ln(int128 x) public pure returns (int128) {
+        return Math64x64.ln(x);
+    }
+
+    // Exp64x64 wrapper functions
+    function exp64x64Pow(uint128 x, uint128 y, uint128 z) public pure returns (uint128) {
+        return Exp64x64.pow(x, y, z);
+    }
+
+    function exp64x64Log2(uint128 x) public pure returns (uint128) {
+        return Exp64x64.log_2(x);
     }
 }
 

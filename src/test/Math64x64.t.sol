@@ -49,9 +49,9 @@ contract Math64x64Test is Test {
 
 
         Test name prefix definitions:
-        testUnit_          - Unit tests for common edge cases
-        testFail_<reason>_ - Unit tests code reverts appropriately
-        testFuzz_          - Property based fuzz tests
+        testUnit_                       - Unit tests for common edge cases
+        test_Revert[If|When]_<reason>_ - Unit tests code reverts appropriately
+        testFuzz_                       - Property based fuzz tests
 
     ****************************************************************/
 
@@ -89,12 +89,14 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_TooHigh_fromInt_Math64x64() public pure {
-        Math64x64.fromInt(int256(0x7FFFFFFFFFFFFFFF + 1));
+    function test_RevertWhen_TooHigh_fromInt_Math64x64() public {
+        vm.expectRevert();
+        forTesting.fromInt(int256(0x7FFFFFFFFFFFFFFF + 1));
     }
 
-    function testFail_TooLow_fromInt_Math64x64() public pure {
-        Math64x64.fromInt(int256(-0x8000000000000000 - 1));
+    function test_RevertWhen_TooLow_fromInt_Math64x64() public {
+        vm.expectRevert();
+        forTesting.fromInt(int256(-0x8000000000000000 - 1));
     }
 
     function testFuzz_fromInt_Math64x64(int256 passedIn) public {
@@ -197,8 +199,9 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_TooHigh_fromUInt_Math64x64() public pure {
-        Math64x64.fromUInt(uint256(0x7FFFFFFFFFFFFFFF + 1));
+    function test_RevertWhen_TooHigh_fromUInt_Math64x64() public {
+        vm.expectRevert();
+        forTesting.fromUInt(uint256(0x7FFFFFFFFFFFFFFF + 1));
     }
 
     function testFuzz_fromUInt_Math64x64(uint256 passedIn) public {
@@ -254,8 +257,9 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_negativeNumber_toUInt_Math64x64() public pure {
-        Math64x64.toUInt(-1);
+    function test_RevertWhen_negativeNumber_toUInt_Math64x64() public {
+        vm.expectRevert();
+        forTesting.toUInt(-1);
     }
 
     /* 5.  function from128x128 (int256 x) internal pure returns (int128)
@@ -377,12 +381,14 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_Overflow_add_Math64x64() public pure {
-        Math64x64.add(type(int128).max, 1);
+    function test_RevertWhen_Overflow_add_Math64x64() public {
+        vm.expectRevert();
+        forTesting.add(type(int128).max, 1);
     }
 
-    function testFail_Underflow_add_Math64x64() public pure {
-        Math64x64.add(type(int128).min, -1);
+    function test_RevertWhen_Underflow_add_Math64x64() public {
+        vm.expectRevert();
+        forTesting.add(type(int128).min, -1);
     }
 
     // NOTE: No fuzz tests for add() ^^ because too many cases would result in overflow.
@@ -427,12 +433,14 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_Overflow_sub_Math64x64() public pure {
-        Math64x64.sub(type(int128).max, -1);
+    function test_RevertWhen_Overflow_sub_Math64x64() public {
+        vm.expectRevert();
+        forTesting.sub(type(int128).max, -1);
     }
 
-    function testFail_Underflow_sub_Math64x64() public pure {
-        Math64x64.sub(type(int128).min, 1);
+    function test_RevertWhen_Underflow_sub_Math64x64() public {
+        vm.expectRevert();
+        forTesting.sub(type(int128).min, 1);
     }
 
     // NOTE: No fuzz tests for sub() ^^ because too many cases would result in overflow.
@@ -482,12 +490,14 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_Overflow_mul_Math64x64() public pure {
-        Math64x64.mul(type(int128).max, type(int128).max);
+    function test_RevertWhen_Overflow_mul_Math64x64() public {
+        vm.expectRevert();
+        forTesting.mul(type(int128).max, type(int128).max);
     }
 
-    function testFail_Underflow_mul_Math64x64() public pure {
-        Math64x64.mul(type(int128).min, type(int128).max);
+    function test_RevertWhen_Underflow_mul_Math64x64() public {
+        vm.expectRevert();
+        forTesting.mul(type(int128).min, type(int128).max);
     }
 
     // NOTE: No fuzz tests for mul() ^^ because too many cases would result in overflow.
@@ -550,8 +560,9 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_Underflow_muli_Math64x64() public pure {
-        Math64x64.muli(type(int128).min, type(int256).max);
+    function test_RevertWhen_Underflow_muli_Math64x64() public {
+        vm.expectRevert();
+        forTesting.muli(type(int128).min, type(int256).max);
     }
 
     /* 11. function mulu (int128 x, uint256 y) internal pure returns (uint256)
@@ -601,8 +612,9 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_DivByZero_div_Math64x64() public pure {
-        Math64x64.div(type(int128).max, 0x0);
+    function test_RevertWhen_DivByZero_div_Math64x64() public {
+        vm.expectRevert();
+        forTesting.div(type(int128).max, 0x0);
     }
 
     function testFuzz_div_Math64x64(uint256 x, uint256 y) public {
@@ -673,8 +685,9 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_divByZero_divi_Math64x64() public pure {
-        Math64x64.divi(type(int128).max, 0x0);
+    function test_RevertWhen_divByZero_divi_Math64x64() public {
+        vm.expectRevert();
+        forTesting.divi(type(int128).max, 0x0);
     }
 
     /* 14. function divu (uint256 x, uint256 y) internal pure returns (int128)
@@ -703,8 +716,9 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_TooLow_neg_Math64x64() public pure {
-        Math64x64.neg(type(int128).min);
+    function test_RevertWhen_TooLow_neg_Math64x64() public {
+        vm.expectRevert();
+        forTesting.neg(type(int128).min);
     }
 
     function testFuzz_neg_Math64x64(uint256 x) public {
@@ -734,8 +748,9 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_TooLow_abs_Math64x64() public pure {
-        Math64x64.abs(type(int128).min);
+    function test_RevertWhen_TooLow_abs_Math64x64() public {
+        vm.expectRevert();
+        forTesting.abs(type(int128).min);
     }
 
     function testFuzz_abs_Math64x64(uint256 x) public {
@@ -766,8 +781,9 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_divByZero_inv_Math64x64() public pure {
-        Math64x64.inv(0);
+    function test_RevertWhen_divByZero_inv_Math64x64() public {
+        vm.expectRevert();
+        forTesting.inv(0);
     }
 
     function testFuzz_inv_Math64x64(uint256 x) public {
@@ -836,8 +852,9 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_negativeM_gavg_Math64x64() public pure {
-        Math64x64.gavg(-0x1, 0x1);
+    function test_RevertWhen_negativeM_gavg_Math64x64() public {
+        vm.expectRevert();
+        forTesting.gavg(-0x1, 0x1);
     }
 
     /**
@@ -913,8 +930,9 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_TooBig_Pow_Math64x64() public pure {
-        Math64x64.pow(type(int128).max, type(uint256).max);
+    function test_RevertWhen_TooBig_Pow_Math64x64() public {
+        vm.expectRevert();
+        forTesting.pow(type(int128).max, type(uint256).max);
     }
 
 
@@ -932,8 +950,9 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_negativeNumberFnSqrt_Math64x64() public pure {
-        Math64x64.sqrt(-0x1);
+    function test_RevertWhen_negativeNumberFnSqrt_Math64x64() public {
+        vm.expectRevert();
+        forTesting.sqrt(-0x1);
     }
 
     function testFuzz_sqrt_Math64x64(uint256 x) public {
@@ -996,12 +1015,14 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_NegativeNumber_log_2_Math64x64() public pure {
-        Math64x64.log_2(-0x1);
+    function test_RevertWhen_NegativeNumber_log_2_Math64x64() public {
+        vm.expectRevert();
+        forTesting.log_2(-0x1);
     }
 
-    function testFail_Zero_log_2_Math64x64() public pure {
-        Math64x64.log_2(0x0);
+    function test_RevertWhen_Zero_log_2_Math64x64() public {
+        vm.expectRevert();
+        forTesting.log_2(0x0);
     }
 
     /* 23. function ln(int128 x) internal pure returns (int128)
@@ -1020,12 +1041,14 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_negativeNumber_ln_Math64x64() public pure {
-        Math64x64.ln(-0x1);
+    function test_RevertWhen_negativeNumber_ln_Math64x64() public {
+        vm.expectRevert();
+        forTesting.ln(-0x1);
     }
 
-    function testFail_Zero_ln_Math64x64() public pure {
-        Math64x64.ln(0x0);
+    function test_RevertWhen_Zero_ln_Math64x64() public {
+        vm.expectRevert();
+        forTesting.ln(0x0);
     }
 
     function testFuzz_ln_Math64x64(uint256 x) public {
@@ -1073,8 +1096,9 @@ contract Math64x64Test is Test {
         }
     }
 
-    function testFail_TooHigh_exp_Math64x64() public pure {
-        Math64x64.exp(int128(0x400000000000000000));
+    function test_RevertWhen_TooHigh_exp_Math64x64() public {
+        vm.expectRevert();
+        forTesting.exp(int128(0x400000000000000000));
     }
 
     function testFuzz_exp_Math64x64(int256 passedInX) public {
