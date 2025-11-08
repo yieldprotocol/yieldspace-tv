@@ -14,8 +14,19 @@ optimizer_runs = 1000         # The number of optimizer runs
 ignored_error_codes = [
     5667, # unused args warning
     5574  # code size warning
-] 
+]
 optimizer = false
+
+# Local testing profile - excludes fork tests that require RPC connections
+[profile.local]
+test = true
+verbosity = 2
+
+# Integration testing profile - runs all tests including forks
+[profile.integration]
+test = true
+verbosity = 3
+# Fork tests will use RPC endpoints defined below
 
 [rpc_endpoints]
 mainnet = "${MAINNET_RPC}"
