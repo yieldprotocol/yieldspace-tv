@@ -65,11 +65,10 @@ contract PoolOracleTWARTest is IPoolOracleEvents, Test {
         uint256 timestamp = 1647907200;
         vm.warp(timestamp);
 
-        vm.record();
-
         uint256 currentCumulativeRatio = 1000;
         pool.currentCumulativeRatio.mock(currentCumulativeRatio, block.timestamp);
 
+        vm.record();
         assertTrue(oracle.updatePool(pool));
 
         (uint256 ts, uint256 ratio) = oracle.poolObservations(pool, 0);
@@ -82,6 +81,7 @@ contract PoolOracleTWARTest is IPoolOracleEvents, Test {
         for (uint256 i = 1; i < 24; i++) {
             // Does not update before periodSize
             skip(59 minutes + 59 seconds);
+            vm.record();
             assertFalse(oracle.updatePool(pool));
             (, writes) = vm.accesses(address(oracle));
             assertEq(writes.length, 0);
@@ -95,6 +95,7 @@ contract PoolOracleTWARTest is IPoolOracleEvents, Test {
             vm.expectEmit(true, true, true, true);
             emit ObservationRecorded(pool, i, block.timestamp, currentCumulativeRatio);
 
+            vm.record();
             assertTrue(oracle.updatePool(pool));
             (ts, ratio) = oracle.poolObservations(pool, i);
             (, writes) = vm.accesses(address(oracle));
@@ -104,6 +105,7 @@ contract PoolOracleTWARTest is IPoolOracleEvents, Test {
 
             // Does not update again within the same periodSize
             skip(1 seconds);
+            vm.record();
             assertFalse(oracle.updatePool(pool));
             (, writes) = vm.accesses(address(oracle));
             assertEq(writes.length, 0);
@@ -117,6 +119,7 @@ contract PoolOracleTWARTest is IPoolOracleEvents, Test {
 
         pool.currentCumulativeRatio.mock(currentCumulativeRatio, block.timestamp);
 
+        vm.record();
         assertTrue(oracle.updatePool(pool));
         (ts, ratio) = oracle.poolObservations(pool, 0);
         (, writes) = vm.accesses(address(oracle));
@@ -358,11 +361,10 @@ contract PoolOracleTWARTest is IPoolOracleEvents, Test {
         // current value
         pool.currentCumulativeRatio.mock(5e30, block.timestamp);
 
-        vm.record();
-
         // should use the first observation (idx 7)
         // (5e30 - 1e30) / ((1645943568 - 1645860768) * 1e9)
         vm.warp(initialTs + 23 hours);
+        vm.record();
         assertEq(oracle.peek(pool), 48309178743961352);
         // Verify reads to storage
         (bytes32[] memory reads,) = vm.accesses(address(oracle));
@@ -373,6 +375,7 @@ contract PoolOracleTWARTest is IPoolOracleEvents, Test {
         // should use the second observation (idx 9)
         // (5e30 - 2e30) / (1645950768 - 1645867968)
         vm.warp(initialTs + 25 hours);
+        vm.record();
         assertEq(oracle.peek(pool), 36231884057971014);
         // Verify reads to storage
         (reads,) = vm.accesses(address(oracle));
@@ -383,6 +386,7 @@ contract PoolOracleTWARTest is IPoolOracleEvents, Test {
         // missing slot, so it should use the second (next) observation (idx 9)
         // (5e30 - 2e30) / (1645947168 - 1645867968)
         vm.warp(initialTs + 24 hours);
+        vm.record();
         assertEq(oracle.peek(pool), 37878787878787878);
         // Verify reads to storage
         (reads,) = vm.accesses(address(oracle));

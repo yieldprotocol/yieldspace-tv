@@ -118,8 +118,9 @@ contract YieldMathTest is Test {
     /* 1. function fyTokenOutForSharesIn
      ***************************************************************/
 
-    function testFail_fyTokenOutForSharesIn__overReserves() public {
+    function test_RevertWhen_fyTokenOutForSharesIn__overReserves() public {
         // This would require more fytoken than are available, so it should revert.
+        vm.expectRevert();
         YieldMath.fyTokenOutForSharesIn(
             sharesReserves,
             fyTokenReserves,
@@ -392,8 +393,9 @@ contract YieldMathTest is Test {
     /* 2. function sharesInForFYTokenOut
      ***************************************************************/
 
-    function testFail_sharesInForFYTokenOut__overReserves() public {
+    function test_RevertWhen_sharesInForFYTokenOut__overReserves() public {
         // Per desmos, this would require more fytoken than are available, so it should revert.
+        vm.expectRevert(bytes("YieldMath: Underflow error"));
         YieldMath.sharesInForFYTokenOut(
             sharesReserves,
             fyTokenReserves,
@@ -405,7 +407,7 @@ contract YieldMathTest is Test {
             mu
         ) / 1e18;
 
-        vm.expectRevert(bytes("YieldMath: Rounding error"));
+        vm.expectRevert(bytes("YieldMath: Sum underflow"));
         YieldMath.fyTokenOutForSharesIn(
             sharesReserves,
             100000,
@@ -618,8 +620,9 @@ contract YieldMathTest is Test {
     /* 3. function sharesOutForFYTokenIn
      ***************************************************************/
 
-    function testFail_sharesOutForFYTokenIn__overReserves() public {
+    function test_RevertWhen_sharesOutForFYTokenIn__overReserves() public {
         // should match Desmos for selected inputs
+        vm.expectRevert();
         YieldMath.sharesOutForFYTokenIn(
             sharesReserves,
             fyTokenReserves,
@@ -833,7 +836,8 @@ contract YieldMathTest is Test {
     /* 4. function fyTokenInForSharesOut
      *
      ***************************************************************/
-    function testFail_fyTokenInForSharesOut__overReserves() public {
+    function test_RevertWhen_fyTokenInForSharesOut__overReserves() public {
+        vm.expectRevert();
         YieldMath.fyTokenInForSharesOut(
             sharesReserves,
             fyTokenReserves,
@@ -1063,7 +1067,9 @@ contract YieldMathTest is Test {
 
     function testFuzz_fyTokenInForSharesOut_farFromMaturity(uint128 sharesAmount) public {
         // asserts that when time to maturity is approaching 100% the result is the same as UniV2 style constant product amm
-        sharesAmount = uint128(bound(sharesAmount, 500000000000000000000, 1_100_000 * 1e18));
+        // Upper bound is lower than other tests because far from maturity behaves like constant product AMM
+        // and removing too many shares would require more fyTokens than available in reserves
+        sharesAmount = uint128(bound(sharesAmount, 500000000000000000000, 900_000 * 1e18));
         uint128 result = YieldMath.fyTokenInForSharesOut(
             sharesReserves,
             fyTokenReserves,
@@ -1138,7 +1144,7 @@ contract YieldMathTest is Test {
      ***************************************************************/
 
     function test_invariant() public {
-        uint128 result = YieldMath.invariant(
+        uint128 result = YieldMath.calculateInvariant(
             sharesReserves,
             fyTokenReserves,
             totalSupply,

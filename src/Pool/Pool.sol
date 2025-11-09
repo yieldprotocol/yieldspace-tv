@@ -1141,7 +1141,7 @@ contract Pool is PoolEvents, IPool, ERC20Permit, AccessControl {
         uint96 scaleFactor_ = scaleFactor;
         Cache memory cache = _getCache();
         result =
-            YieldMath.invariant(
+            YieldMath.calculateInvariant(
                 cache.sharesCached * scaleFactor_,
                 cache.fyTokenCached * scaleFactor_,
                 _totalSupply * scaleFactor_,

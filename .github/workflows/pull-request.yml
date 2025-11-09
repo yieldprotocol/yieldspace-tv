@@ -17,8 +17,6 @@ jobs:
           version: nightly
 
       - name: Run tests
-        run: forge test -vvvvv --fork-url $MAINNET_RPC --fork-block-number $MAINNET_BLOCK_NUMBER
+        run: forge test -vvvvv
         env:
-          MAINNET_RPC: ${{ secrets.ALCHEMY_MAINNET_RPC }}
-          MAINNET_BLOCK_NUMBER: 16685009
-          ARBITRUM_RPC: ${{ secrets.ALCHEMY_ARBITRUM_RPC }}
+          CELO_RPC: ${{ secrets.CELO_RPC }}

@@ -1,14 +1,24 @@
 [fuzz]
 runs = 1000
 
+[invariant]
+runs = 256
+depth = 15
+fail_on_revert = false
+
 [profile.default]
 contracts = 'src/contracts'
 gas_reports = ["*"]
 libs = ['lib']
 out = 'out'
 src = 'src'
+test = 'src/test'
 verbosity = 3                 # The verbosity of tests
 optimizer_runs = 1000         # The number of optimizer runs
+
+# NOTE: Some integration tests require Celo RPC endpoint (CELO_RPC)
+# For local development without RPC: use "make test-local" (recommended)
+# To run all tests including integration: use "forge test" (requires CELO_RPC in .env)
 
 [profile.dev]
 ignored_error_codes = [
@@ -29,5 +39,4 @@ verbosity = 3
 # Fork tests will use RPC endpoints defined below
 
 [rpc_endpoints]
-mainnet = "${MAINNET_RPC}"
 celo = "${CELO_RPC}"
