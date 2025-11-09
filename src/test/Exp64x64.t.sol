@@ -14,13 +14,19 @@ import "./helpers.sol";
 import "./../YieldMath.sol";
 
 /// @dev Tests for library: Exp64x64 (located in file YieldMath.sol)
-contract Exp64x64Test is DSTest {
+contract Exp64x64Test is Test {
+    ForTesting public forTesting;
+
+    constructor() {
+        forTesting = new ForTesting();
+    }
+
     /**TESTS*********************************************************
 
-        Test name prefixe definitions:
-        testUnit_          - Unit tests for common edge cases
-        testFail_<reason>_ - Unit tests code reverts appropriately
-        testFuzz_          - Property based fuzz tests
+        Test name prefix definitions:
+        testUnit_                       - Unit tests for common edge cases
+        test_Revert[If|When]_<reason>_ - Unit tests code reverts appropriately
+        testFuzz_                       - Property based fuzz tests
         NOTE: These functions are too complex for symbolic execution
 
     ****************************************************************/
@@ -83,12 +89,14 @@ contract Exp64x64Test is DSTest {
         }
     }
 
-    function testFail_ZisZero_pow_Exp64x64() public pure {
-        Exp64x64.pow(uint128(0x1), uint128(0x1), uint128(0x0));
+    function test_RevertWhen_ZisZero_pow_Exp64x64() public {
+        vm.expectRevert();
+        forTesting.exp64x64Pow(uint128(0x1), uint128(0x1), uint128(0x0));
     }
 
-    function testFail_XandYZero_pow_Exp64x64() public pure {
-        Exp64x64.pow(uint128(0x0), uint128(0x0), uint128(0x1));
+    function test_RevertWhen_XandYZero_pow_Exp64x64() public {
+        vm.expectRevert();
+        forTesting.exp64x64Pow(uint128(0x0), uint128(0x0), uint128(0x1));
     }
 
     function testFuzz_pow_Exp64x64(
@@ -143,8 +151,9 @@ contract Exp64x64Test is DSTest {
         }
     }
 
-    function testFail_Zero_log_2_Exp64x64() public pure {
-        Exp64x64.log_2(uint128(0x0));
+    function test_RevertWhen_Zero_log_2_Exp64x64() public {
+        vm.expectRevert();
+        forTesting.exp64x64Log2(uint128(0x0));
     }
 
     function testFuzz_log_2_Exp64x64(uint128 x) public {

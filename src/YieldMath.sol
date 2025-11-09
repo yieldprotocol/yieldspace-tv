@@ -660,7 +660,7 @@ library YieldMath {
     /// @param c price of shares in terms of their base, multiplied by 2^64
     /// @param mu (μ) Normalization factor -- c at initialization
     /// @return result Calculates the total supply invariant.
-    function invariant(
+    function calculateInvariant(
         uint128 sharesReserves, // z
         uint128 fyTokenReserves, // x
         uint256 totalSupply, // s

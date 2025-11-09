@@ -1,0 +1,11 @@
+{
+  "lib/forge-std": {
+    "rev": "75f1746c949ae56377611e5f2128aa93d381431f"
+  },
+  "lib/solmate": {
+    "rev": "bfc9c25865a274a7827fea5abf6e4fb64fc64e6c"
+  },
+  "lib/yield-utils-v2": {
+    "rev": "6fb7660c16ac626986ed62855a3e433a95d46f61"
+  }
+}

@@ -52,7 +52,7 @@ Compile and test the smart contracts with Forge:
 forge test
 ```
 
-If using forking capability, be sure to add `MAINNET_RPC` to your `.env`.
+If using forking capability for Celo integration tests, be sure to add `CELO_RPC` to your `.env`.
 
 ## Math
 

@@ -1,14 +1,24 @@
 {
   "name": "@yield-protocol/yieldspace-tv",
   "version": "0.1.10",
-  "description": "Yieldspace for tokenized vaults",
+  "description": "Yieldspace for tokenized vaults - TypeScript bindings and ABIs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
-    "src/*.sol",
-    "src/**/*.sol",
-    "!src/test/**/*.sol",
-    "!lib"
+    "dist/**/*",
+    "abis/**/*",
+    "deployments/**/*",
+    "src/Pool/**/*.sol",
+    "src/interfaces/**/*.sol",
+    "src/Math64x64.sol",
+    "src/YieldMath.sol",
+    "!src/test/**/*.sol"
   ],
   "scripts": {
+    "clean": "rm -rf dist types/contracts",
+    "typechain": "typechain --target ethers-v6 --out-dir types/contracts 'abis/*.json'",
+    "build": "npm run typechain && tsc",
+    "prepublishOnly": "npm run build",
     "size": "forge build --sizes"
   },
   "repository": {
@@ -20,5 +30,23 @@
   "bugs": {
     "url": "https://github.com/yieldprotocol/yieldspace-tv/issues"
   },
-  "homepage": "https://github.com/yieldprotocol/yieldspace-tv#readme"
+  "homepage": "https://github.com/yieldprotocol/yieldspace-tv#readme",
+  "keywords": [
+    "yieldspace",
+    "amm",
+    "defi",
+    "ethereum",
+    "solidity",
+    "typescript",
+    "celo"
+  ],
+  "peerDependencies": {
+    "ethers": "^6.0.0"
+  },
+  "devDependencies": {
+    "@typechain/ethers-v6": "^0.5.1",
+    "ethers": "^6.13.4",
+    "typechain": "^8.3.2",
+    "typescript": "^5.9.3"
+  }
 }
